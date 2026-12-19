@@ -8,6 +8,7 @@ trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$TMP/docs/ja" "$TMP/.agents/skills" "$TMP/tools"
 cp -R "$ROOT/skills/todo-md" "$TMP/.agents/skills/todo-md"
 cp -R "$ROOT/skills/open-questions" "$TMP/.agents/skills/open-questions"
+cp -R "$ROOT/skills/sketch-docs" "$TMP/.agents/skills/sketch-docs"
 cp -R "$TMP/.agents/skills/todo-md/scripts/todo-gc" "$TMP/tools/todo-gc"
 cp "$TMP/.agents/skills/todo-md/assets/TODO.template.md" "$TMP/TODO.md"
 cp "$TMP/.agents/skills/todo-md/assets/TODO-archive.template.md" "$TMP/TODO-archive.md"
@@ -24,6 +25,10 @@ sed \
 } > "$TMP/AGENTS.md"
 
 cd "$TMP"
+
+test -f .agents/skills/sketch-docs/SKILL.md
+test ! -e docs/sketch
+test ! -e docs/sketch/ja
 
 assert_no_diff() {
   local before after

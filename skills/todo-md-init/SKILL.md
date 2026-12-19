@@ -1,14 +1,14 @@
 ---
 name: todo-md-init
-description: Scaffold a repository for the lightweight TODO.md plus open-questions development workflow. Use when introducing todo-md, TODO-archive.md, open-questions.md, archive files, GC make targets, or agent instructions into a repository that does not already have them.
+description: Scaffold a repository for the lightweight TODO.md, open-questions, and sketch-docs development workflow. Use when introducing todo-md, TODO-archive.md, open-questions.md, archive files, investigation-report operating rules, GC make targets, or agent instructions into a repository that does not already have them.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Scaffold the lightweight TODO workflow
 
-This is a **meta-skill** run once against a target repository. It is not normally copied into the target repository. It expects the sibling skills `todo-md` and `open-questions` from the same collection to be available next to this skill directory.
+This is a **meta-skill** run once against a target repository. It is not normally copied into the target repository. It expects the sibling skills `todo-md`, `open-questions`, and `sketch-docs` from the same collection to be available next to this skill directory.
 
 ## Guardrails
 
@@ -26,6 +26,7 @@ Check for:
 - `TODO.md` and `TODO-archive.md`
 - `docs/open-questions.md` / `docs/open-questions-archive.md`
 - `docs/ja/open-questions.md` / `docs/ja/open-questions-archive.md`
+- `docs/sketch/` and `docs/sketch/ja/`
 - `.agents/skills/`, `.claude/skills/`, `.devin/skills/`
 - `Makefile`, `AGENTS.md`, `CLAUDE.md`
 - the dominant documentation language and whether `docs/ja/` exists
@@ -43,7 +44,7 @@ Use the existing open-questions pair when present. Otherwise choose:
 
 ### 3. Install the runtime skills
 
-Let `<collection-skills-dir>` be the directory that contains this `todo-md-init` skill and its siblings. It must also contain `todo-md/` and `open-questions/`; if it does not, stop and use a complete checkout or installation of the collection.
+Let `<collection-skills-dir>` be the directory that contains this `todo-md-init` skill and its siblings. It must also contain `todo-md/`, `open-questions/`, and `sketch-docs/`; if it does not, stop and use a complete checkout or installation of the collection.
 
 Install the runtime skills into the target repository when they are absent:
 
@@ -51,13 +52,14 @@ Install the runtime skills into the target repository when they are absent:
 mkdir -p .agents/skills
 cp -R <collection-skills-dir>/todo-md .agents/skills/todo-md
 cp -R <collection-skills-dir>/open-questions .agents/skills/open-questions
+cp -R <collection-skills-dir>/sketch-docs .agents/skills/sketch-docs
 ```
 
-If either destination already exists, do not overwrite or nest another copy inside it. Inspect the existing copy, then either keep it or update it deliberately as a separate reported change.
+If any destination already exists, do not overwrite or nest another copy inside it. Inspect the existing copy, then either keep it or update it deliberately as a separate reported change.
 
 If the target repository already uses another client-specific skill directory, mirror or symlink there according to the repository's existing convention. Do not create multiple competing copies just because several clients might exist. `.agents/skills/` is the default for this workflow.
 
-Do **not** copy `todo-md-init` into the target repository.
+Do **not** copy `todo-md-init` into the target repository. Do not create `docs/sketch/` or `docs/sketch/ja/` during scaffolding; the installed `sketch-docs` skill creates reports only when an actual investigation begins.
 
 ### 4. Install the GC tool as repository tooling
 

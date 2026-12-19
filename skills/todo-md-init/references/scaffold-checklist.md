@@ -7,9 +7,10 @@ A successful adoption has these properties:
 - `TODO.md` exists at the repository root and contains no fake active tasks.
 - `TODO-archive.md` exists at the repository root and contains only its explanatory header.
 - Exactly one open-questions pair exists, either under `docs/` or `docs/ja/`.
-- `.agents/skills/todo-md/` and `.agents/skills/open-questions/` exist unless the repository deliberately uses another runtime skill location.
+- `.agents/skills/todo-md/`, `.agents/skills/open-questions/`, and `.agents/skills/sketch-docs/` exist unless the repository deliberately uses another runtime skill location.
 - `todo-md-init` was not copied into the target repository.
 - `tools/todo-gc/` contains the Go GC tool and its tests.
+- Scaffolding did not create an empty `docs/sketch/` or `docs/sketch/ja/` tree; reports are created only for real investigations.
 
 ## Commands
 
@@ -24,6 +25,7 @@ A successful adoption has these properties:
 - Work finished in a feature change is marked `[x]` there; the archive is not edited in that change.
 - Undecided design questions go to the live open-questions file, not `TODO.md`.
 - Answered questions become `[x]`; resulting implementation work is copied to `TODO.md` before the question is swept.
+- Investigation and experiment evidence goes to the appropriate sketch report rather than bloating either ledger; actionable follow-up work still returns to `TODO.md` or open questions.
 - `TODO-archive.md` and the open-questions archive are written only by their GC commands.
 
 ## Smoke test
