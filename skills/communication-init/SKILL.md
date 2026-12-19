@@ -1,6 +1,6 @@
 ---
 name: communication-init
-description: Use at session initialization.
+description: Use at session initialization as user-level AGENTS.md defaults.
 license: MIT
 metadata:
   version: "0.1.0"
