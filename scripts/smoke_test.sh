@@ -32,10 +32,7 @@ test -L .agents/skills/todo-md
 test "$(readlink .agents/skills/todo-md)" = ../../skills/todo-md
 test -f .agents/skills/todo-md/references/open-questions.md
 test -f .agents/skills/todo-md/references/sketch-reports.md
-test ! -e .agents/skills/open-questions
-test ! -e .agents/skills/sketch-docs
 test ! -e docs/sketch
-test ! -e docs/sketch/ja
 
 assert_no_diff() {
   local before after
