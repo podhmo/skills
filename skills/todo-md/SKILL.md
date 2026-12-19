@@ -11,11 +11,19 @@ metadata:
 ## Ledger files
 
 - `TODO.md` — the live ledger: actionable work only. `[ ]` is open; `[-]` is partially done.
-- `TODO-archive.md` — append-only GC output.
+- `TODO-archive.md` — append-only GC output. It does not need to exist before the first sweep.
 
 Do not read either file whole. Use `rg`, or read only the section being changed. Keep rationale and implementation detail in linked documents, not in ledger entries.
 
 ## Adding work
+
+If `TODO.md` is absent, create it as:
+
+```markdown
+# TODO
+
+## To Be Implemented
+```
 
 Append `- [ ]` under `## To Be Implemented`: a bold title, 1–3 sentences of remaining work, and relative links to design documents or evidence. Add bugs found mid-task too. Never write completed-work narratives here.
 
@@ -39,19 +47,13 @@ When `TODO.md` conflicts, start from the base-branch version and re-apply only t
 
 ## GC
 
-Trigger: at least one `[x]` entry in `TODO.md`. Prefer:
+Trigger: at least one `[x]` entry in `TODO.md`. From the repository root, run:
 
 ```sh
-make todo-gc
+go run ./.agents/skills/todo-md/scripts/todo-gc/main.go -w
 ```
 
-If the repository has no `todo-gc` Make target, run the bundled tool, where `<skill-dir>` contains this `SKILL.md` and `<repo-root>` is the target repository root:
-
-```sh
-cd <skill-dir>/scripts/todo-gc && go run . -w <repo-root>
-```
-
-Without `-w`, the tool is a dry run and exits nonzero when a file would change. Read [references/gc.md](references/gc.md) before changing the sweep rules or working around the tool. Only GC writes to `TODO-archive.md`.
+Only GC writes to `TODO-archive.md`.
 
 ## Reading the archive
 

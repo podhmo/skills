@@ -28,6 +28,7 @@
 package main
 
 import (
+	"errors"
 	"flag"
 	"fmt"
 	"os"
@@ -72,7 +73,9 @@ func runFiles(todoPath, archivePath string, write bool) error {
 		return err
 	}
 	archive, err := os.ReadFile(archivePath)
-	if err != nil {
+	if errors.Is(err, os.ErrNotExist) {
+		archive = nil
+	} else if err != nil {
 		return err
 	}
 	res := GC(string(todo), string(archive))

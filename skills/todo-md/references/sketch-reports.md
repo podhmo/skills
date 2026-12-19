@@ -8,7 +8,7 @@ Write Japanese reports under `docs/sketch/ja/` and English reports under `docs/s
 
 Keep one topic per file. Follow the repository's filename convention; otherwise use `YYYY-MM-DD-<slug>.md` with the creation date. Do not rename a linked report.
 
-A report must separate:
+Use sections for these six topics, translated into the repository's documentation language:
 
 1. purpose and explicit non-goals;
 2. current conclusion, including uncertainty;
@@ -17,7 +17,7 @@ A report must separate:
 5. interpretation and rejected alternatives;
 6. where remaining work was routed.
 
-Use [../assets/sketch-ja.template.md](../assets/sketch-ja.template.md) when no repository template exists.
+In Japanese repositories these are normally `目的`, `結論`, `方法`, `観測`, `解釈`, and `残っていること`.
 
 ## Routing results
 

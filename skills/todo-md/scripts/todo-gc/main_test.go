@@ -242,3 +242,22 @@ func TestRunFilesAcceptsCustomMarkdownPair(t *testing.T) {
 		t.Errorf("archive:\n%s", gotArchive)
 	}
 }
+
+func TestRunFilesCreatesMissingArchiveWhenSweeping(t *testing.T) {
+	dir := t.TempDir()
+	inputPath := filepath.Join(dir, "TODO.md")
+	archivePath := filepath.Join(dir, "TODO-archive.md")
+	if err := os.WriteFile(inputPath, []byte(lines("- [x] **A**: a", "- [ ] **B**: b")), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := runFiles(inputPath, archivePath, true); err != nil {
+		t.Fatal(err)
+	}
+	got, err := os.ReadFile(archivePath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(got) != "- [x] **A**: a\n" {
+		t.Errorf("archive:\n%s", got)
+	}
+}
