@@ -20,5 +20,6 @@ The collection is runtime-neutral; client-specific directories are created only 
 
 | Skill | Use |
 | --- | --- |
+| [`communication-init`](skills/communication-init/) | Apply personal communication and GitHub rules at session initialization. |
 | [`todo-md`](skills/todo-md/) | Maintain a repository-local TODO workflow, including open questions and investigation notes. |
 | [`todo-md-init`](skills/todo-md-init/) | Install the `todo-md` workflow in a repository. |
