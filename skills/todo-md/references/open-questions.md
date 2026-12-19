@@ -1,51 +1,49 @@
 # Open-questions ledger
 
-Use this ledger when work is blocked by a design decision rather than by implementation effort. It is part of the lightweight TODO workflow, not a separate task tracker.
+Use this ledger for work blocked by a design decision. It is part of the TODO workflow, not a second task tracker.
 
 ## Files
 
-Locate the live ledger before editing:
+Use the existing live/archive pair, never both:
 
-- `docs/open-questions.md` with `docs/open-questions-archive.md`, or
-- `docs/ja/open-questions.md` with `docs/ja/open-questions-archive.md` in repositories whose Japanese docs live under `docs/ja/`.
+- `docs/open-questions.md` and `docs/open-questions-archive.md`; or
+- `docs/ja/open-questions.md` and `docs/ja/open-questions-archive.md` when Japanese documentation lives under `docs/ja/`.
 
-Use the existing pair. Never create both pairs. Do not read either file whole as routine operation; use `rg` or read only the relevant section.
+If neither pair exists, use the `docs/ja/` pair when `docs/ja/` exists; otherwise use the `docs/` pair. Do not read either file whole; use `rg` or read only the section being changed.
 
-The live file holds unresolved design questions and future work. Once a decision makes work actionable, move or copy the actionable part to `TODO.md`.
+The live ledger contains unresolved design questions. Once a decision makes work actionable, move that work to `TODO.md`.
 
 ## Entry shape
 
-Keep questions as checkbox list items so the archive sweep can handle them mechanically:
+Write each question as a checkbox item so the sweep can handle it mechanically:
 
 ```markdown
-- [ ] **short-slug-or-question**: what is blocked, the options, and who decides.
-  Wrapped continuation lines are fine. Keep detail short and link relative design notes.
+- [ ] **short-slug**: what is blocked; plausible options; decider or decision process; link to evidence.
 ```
 
-A good live entry names the decision pressure, plausible options, decider or decision process, and links to evidence. Write entries in the repository's normal documentation language. For a richer discussion, create a relative design or sketch note and link it instead of nesting a large argument under the item.
 
-See [../assets/example-open-questions.md](../assets/example-open-questions.md) and [../assets/example-open-questions-archive.md](../assets/example-open-questions-archive.md) for concrete live/archive shapes, including nested sub-questions.
+Use the repository's documentation language. Put extended rationale in a linked design document or sketch report rather than nesting it in the ledger. Independent sub-questions may be nested as checkbox items.
 
 ## Answering a question
 
-When the decider answers:
+When the decision is made:
 
-1. Change the item to `[x]` and put the decision first: `**決着:** ...` or the repository's equivalent wording.
-2. Record the decision in the repository's normal decision document when it has one.
-3. Add actionable implementation work to `TODO.md`; do not leave it implicit in the answered question.
-4. Leave the `[x]` item in the live file for the next archive sweep. Do not edit the archive in the decision PR.
+1. Change the item to `[x]` and put the decision first: `**決着:** ...` or the repository's equivalent term.
+2. Record the decision in the repository's decision or design document when one exists.
+3. Add actionable implementation work to `TODO.md`.
+4. Leave the `[x]` item in the live ledger for the next sweep; do not edit the archive in the decision change.
 
-If only part of the question was answered, split the remaining independent question into a new `[ ]` live item before marking the answered parent `[x]`.
+If only part of the question was answered, split the unanswered part into a new `[ ]` item before marking the answered item `[x]`.
 
-## Archive sweep
+## Sweep
 
-When `[x]` entries accumulate, any session may run the sweep; there is no fixed schedule. Prefer the repository target:
+Trigger: at least one `[x]` entry in the live ledger. Prefer:
 
 ```sh
 make openq-gc
 ```
 
-If the repository has no target but has the shared `todo-gc` tool in `tools/todo-gc`, run it in file-pair mode:
+Without that target, use the shared tool in file-pair mode:
 
 ```sh
 repo_root=$(pwd)
@@ -54,8 +52,6 @@ cd tools/todo-gc && go run . -w \
   -archive "$repo_root/docs/open-questions-archive.md"
 ```
 
-Adjust both paths for `docs/ja/` repositories.
+Use the `docs/ja/` paths when those are the live pair.
 
-The meaning of `[x]` here is different from `TODO.md`: it means the question itself ended through a decision, rejection, or completed investigation, not necessarily that implementation is finished. Checkbox-less future-work entries stay live. The archive is history, not a normative specification.
-
-Only the sweep writes to the open-questions archive, so it stays append-only and conflict-free. `rg <keyword>` should return a self-contained one-line entry with its ancestor chain.
+Here `[x]` means the question ended through a decision, rejection, or completed investigation; it does not imply that implementation finished. The archive is history, not a specification.
