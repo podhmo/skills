@@ -1,0 +1,10 @@
+OPENQ ?= @OPENQ@
+OPENQ_ARCHIVE ?= @OPENQ_ARCHIVE@
+
+.PHONY: todo-gc openq-gc
+
+todo-gc:
+	cd tools/todo-gc && go run . -w ../..
+
+openq-gc:
+	cd tools/todo-gc && go run . -w -input ../../$(OPENQ) -archive ../../$(OPENQ_ARCHIVE)
