@@ -7,7 +7,7 @@ A successful adoption has these properties:
 - `TODO.md` exists at the repository root and contains no fake active tasks.
 - `TODO-archive.md` exists at the repository root and contains only its explanatory header.
 - Exactly one open-questions pair exists, either under `docs/` or `docs/ja/`.
-- `.agents/skills/todo-md/`, `.agents/skills/open-questions/`, and `.agents/skills/sketch-docs/` exist unless the repository deliberately uses another runtime skill location.
+- `.agents/skills/todo-md/` exists unless the repository deliberately uses another runtime skill location.
 - `todo-md-init` was not copied into the target repository.
 - `tools/todo-gc/` contains the Go GC tool and its tests.
 - Scaffolding did not create an empty `docs/sketch/` or `docs/sketch/ja/` tree; reports are created only for real investigations.

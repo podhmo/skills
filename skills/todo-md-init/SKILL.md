@@ -1,14 +1,14 @@
 ---
 name: todo-md-init
-description: Scaffold a repository for the lightweight TODO.md, open-questions, and sketch-docs development workflow. Use when introducing todo-md, TODO-archive.md, open-questions.md, archive files, investigation-report operating rules, GC make targets, or agent instructions into a repository that does not already have them.
+description: Use when introducing the lightweight repository-local TODO.md workflow into a repository that does not already have it.
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Scaffold the lightweight TODO workflow
 
-This is a **meta-skill** run once against a target repository. It is not normally copied into the target repository. It expects the sibling skills `todo-md`, `open-questions`, and `sketch-docs` from the same collection to be available next to this skill directory.
+This is a **meta-skill** run once against a target repository. It is not normally copied into the target repository. It expects the sibling skill `todo-md` from the same collection to be available next to this skill directory. Open-questions and sketch-report guidance are included in `todo-md`.
 
 ## Guardrails
 
@@ -42,24 +42,22 @@ Use the existing open-questions pair when present. Otherwise choose:
 
 `TODO.md` and `TODO-archive.md` always live at the repository root.
 
-### 3. Install the runtime skills
+### 3. Install the runtime skill
 
-Let `<collection-skills-dir>` be the directory that contains this `todo-md-init` skill and its siblings. It must also contain `todo-md/`, `open-questions/`, and `sketch-docs/`; if it does not, stop and use a complete checkout or installation of the collection.
+Let `<collection-skills-dir>` be the directory that contains this `todo-md-init` skill and its siblings. It must also contain `todo-md/`; if it does not, stop and use a complete checkout or installation of the collection.
 
-Install the runtime skills into the target repository when they are absent:
+Install the runtime skill into the target repository when it is absent:
 
 ```sh
 mkdir -p .agents/skills
 cp -R <collection-skills-dir>/todo-md .agents/skills/todo-md
-cp -R <collection-skills-dir>/open-questions .agents/skills/open-questions
-cp -R <collection-skills-dir>/sketch-docs .agents/skills/sketch-docs
 ```
 
 If any destination already exists, do not overwrite or nest another copy inside it. Inspect the existing copy, then either keep it or update it deliberately as a separate reported change.
 
 If the target repository already uses another client-specific skill directory, mirror or symlink there according to the repository's existing convention. Do not create multiple competing copies just because several clients might exist. `.agents/skills/` is the default for this workflow.
 
-Do **not** copy `todo-md-init` into the target repository. Do not create `docs/sketch/` or `docs/sketch/ja/` during scaffolding; the installed `sketch-docs` skill creates reports only when an actual investigation begins.
+Do **not** copy `todo-md-init` into the target repository. Do not create `docs/sketch/` or `docs/sketch/ja/` during scaffolding; the installed `todo-md` skill's report guidance is used only when an actual investigation begins.
 
 ### 4. Install the GC tool as repository tooling
 
@@ -78,12 +76,12 @@ The copy in `tools/todo-gc` is intentional: `make` targets and ordinary contribu
 
 Copy these templates only when the destination is absent:
 
-| Template in `todo-md` or `open-questions` assets | Destination |
+| Template in `todo-md` assets | Destination |
 | --- | --- |
 | `todo-md/assets/TODO.template.md` | `TODO.md` |
 | `todo-md/assets/TODO-archive.template.md` | `TODO-archive.md` |
-| `open-questions/assets/open-questions.template.md` | chosen live open-questions path |
-| `open-questions/assets/open-questions-archive.template.md` | chosen archive path |
+| `todo-md/assets/open-questions.template.md` | chosen live open-questions path |
+| `todo-md/assets/open-questions-archive.template.md` | chosen archive path |
 
 Create `docs/` or `docs/ja/` first when needed. If the installed runtime skill path is not `.agents/skills/todo-md`, adjust the path mentioned in the `TODO.md` header to the actual path.
 

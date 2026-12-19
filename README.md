@@ -22,21 +22,19 @@ The format itself is defined by the Agent Skills specification: a skill is a dir
 
 | Skill | Purpose |
 | --- | --- |
-| [`todo-md`](skills/todo-md/) | Maintain `TODO.md` as an actionable-only task tracker and sweep completed entries into `TODO-archive.md`. |
-| [`open-questions`](skills/open-questions/) | Maintain an open-questions ledger for unresolved design decisions and sweep resolved entries into its archive. |
-| [`sketch-docs`](skills/sketch-docs/) | Maintain lightweight investigation, experiment, spike, and measurement reports under `docs/sketch/` or `docs/sketch/ja/`. |
-| [`todo-md-init`](skills/todo-md-init/) | Scaffold a repository so it can use the `todo-md` + `open-questions` + `sketch-docs` workflow. This is a meta-skill used from this collection; it is not normally copied into target repositories. |
+| [`todo-md`](skills/todo-md/) | Maintain a lightweight repository-local TODO workflow, including open-questions and investigation sketch reports. |
+| [`todo-md-init`](skills/todo-md-init/) | Scaffold a repository so it can use the `todo-md` workflow. This is a meta-skill used from this collection; it is not normally copied into target repositories. |
 
 ## Adoption
 
-For a repository that does not use this workflow yet, activate `todo-md-init` from a checkout or installation of this collection and let it scaffold the target repository. It creates the ledger files, installs the runtime skills under `.agents/skills/`, adds `make todo-gc` / `make openq-gc`, and updates `AGENTS.md` without overwriting existing content. It does not create an empty sketch tree; investigation reports appear only when real work needs them.
+For a repository that does not use this workflow yet, activate `todo-md-init` from a checkout or installation of this collection and let it scaffold the target repository. It creates the ledger files, installs the runtime skill under `.agents/skills/`, adds `make todo-gc` / `make openq-gc`, and updates `AGENTS.md` without overwriting existing content. It does not create an empty sketch tree; investigation reports appear only when real work needs them.
 
-For day-to-day work in an already scaffolded repository, the relevant runtime skills are `todo-md`, `open-questions`, and `sketch-docs`.
+For day-to-day work in an already scaffolded repository, the only runtime skill is `todo-md`; open-questions and sketch reports are reference material inside it.
 
-A generic Agent Skills installer can copy just those runtime skills into a target repository:
+A generic Agent Skills installer can copy the runtime skill into a target repository:
 
 ```sh
-npx skills add podhmo/skills -s todo-md -s open-questions -s sketch-docs --copy
+npx skills add podhmo/skills -s todo-md --copy
 ```
 
 That command installs below the target repository's `.agents/skills/` directory in runtimes that use the generic layout. `todo-md-init` is intentionally excluded because it is the one-time scaffolding workflow.
