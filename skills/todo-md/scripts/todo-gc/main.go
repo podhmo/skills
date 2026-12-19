@@ -14,10 +14,8 @@
 // root. The -input/-archive flags sweep another pair such as an
 // open-questions ledger.
 //
-// The archive itself is normalized on every run: entries written before
-// the one-line rule (wrapped lines, nested children, "> parent: A › B"
-// context lines) are rewritten into the same form. Running twice changes
-// nothing.
+// Pre-existing archive entries are preserved; the tool does not
+// rewrite them or migrate older archive formats. Running twice changes nothing.
 //
 // Without -w the result is only described and the exit status is 1 when
 // any file would change. With -w both files are rewritten.
@@ -107,8 +105,7 @@ type Result struct {
 	Warnings []string
 }
 
-// GC moves the completed items of todo to the end of archive and
-// normalizes archive into one line per item.
+// GC moves the completed items of todo to the end of archive.
 func GC(todo, archive string) Result {
 	var res Result
 
@@ -116,17 +113,19 @@ func GC(todo, archive string) Result {
 	var moved []string
 	todoDoc.items = sweep(todoDoc.items, &moved, &res.Warnings)
 	res.Moved = len(moved)
+	res.Archive = archive
+	if len(moved) == 0 {
+		res.TODO = todo
+		return res
+	}
 	res.TODO = squeezeBlank(todoDoc.render())
 
-	archiveLines := normalizeArchive(archive)
-	if len(moved) > 0 {
-		for len(archiveLines) > 0 && archiveLines[len(archiveLines)-1] == "" {
-			archiveLines = archiveLines[:len(archiveLines)-1]
-		}
-		archiveLines = append(archiveLines, "")
-		archiveLines = append(archiveLines, moved...)
+	trimmed := strings.TrimRight(archive, "\n")
+	if trimmed == "" {
+		res.Archive = strings.Join(moved, "\n") + "\n"
+	} else {
+		res.Archive = trimmed + "\n\n" + strings.Join(moved, "\n") + "\n"
 	}
-	res.Archive = strings.Join(archiveLines, "\n") + "\n"
 	return res
 }
 
@@ -366,31 +365,6 @@ func sweepNode(n *node, chain []string, moved *[]string, warnings *[]string) boo
 	}
 	n.children = kept
 	return false
-}
-
-var parentRE = regexp.MustCompile(`^> parent: (.+)$`)
-
-// normalizeArchive rewrites every archive entry into one line per item.
-// A "> parent: A › B" context line becomes the chain of the entry below it.
-func normalizeArchive(src string) []string {
-	doc := parse(src)
-	var out []string
-	var chain []string
-	for _, s := range doc.items {
-		if s.item == nil {
-			for _, l := range s.lines {
-				if m := parentRE.FindStringSubmatch(l); m != nil {
-					chain = strings.Split(m[1], " › ")
-					continue
-				}
-				out = append(out, l)
-			}
-			continue
-		}
-		out = flatten(s.item, chain, out)
-		chain = nil
-	}
-	return out
 }
 
 // squeezeBlank collapses runs of blank lines left behind by removed items.
