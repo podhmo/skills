@@ -1,6 +1,6 @@
 ---
 name: sketch-docs
-description: Maintain lightweight repository-local research, experiment, spike, and measurement reports under docs/sketch or docs/sketch/ja. Use when creating or updating exploratory notes, recording evidence for TODO/open-questions work, splitting investigation reports, or distilling results into design and decision documents.
+description: Use when creating or updating lightweight repository-local research, experiment, spike, or measurement reports under docs/sketch or docs/sketch/ja.
 license: MIT
 metadata:
   version: "0.1.0"
