@@ -5,13 +5,14 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 
-mkdir -p "$TMP/docs/ja" "$TMP/.agents/skills" "$TMP/tools"
-cp -R "$ROOT/skills/todo-md" "$TMP/.agents/skills/todo-md"
-cp -R "$TMP/.agents/skills/todo-md/scripts/todo-gc" "$TMP/tools/todo-gc"
-cp "$TMP/.agents/skills/todo-md/assets/TODO.template.md" "$TMP/TODO.md"
-cp "$TMP/.agents/skills/todo-md/assets/TODO-archive.template.md" "$TMP/TODO-archive.md"
-cp "$TMP/.agents/skills/todo-md/assets/open-questions.template.md" "$TMP/docs/ja/open-questions.md"
-cp "$TMP/.agents/skills/todo-md/assets/open-questions-archive.template.md" "$TMP/docs/ja/open-questions-archive.md"
+mkdir -p "$TMP/docs/ja" "$TMP/skills" "$TMP/.agents/skills" "$TMP/tools"
+cp -R "$ROOT/skills/todo-md" "$TMP/skills/todo-md"
+ln -s ../../skills/todo-md "$TMP/.agents/skills/todo-md"
+ln -s ../skills/todo-md/scripts/todo-gc "$TMP/tools/todo-gc"
+cp "$TMP/skills/todo-md/assets/TODO.template.md" "$TMP/TODO.md"
+cp "$TMP/skills/todo-md/assets/TODO-archive.template.md" "$TMP/TODO-archive.md"
+cp "$TMP/skills/todo-md/assets/open-questions.template.md" "$TMP/docs/ja/open-questions.md"
+cp "$TMP/skills/todo-md/assets/open-questions-archive.template.md" "$TMP/docs/ja/open-questions-archive.md"
 sed \
   -e 's|@OPENQ@|docs/ja/open-questions.md|' \
   -e 's|@OPENQ_ARCHIVE@|docs/ja/open-questions-archive.md|' \
@@ -24,6 +25,11 @@ sed \
 
 cd "$TMP"
 
+test -d skills/todo-md
+test -L tools/todo-gc
+test "$(readlink tools/todo-gc)" = ../skills/todo-md/scripts/todo-gc
+test -L .agents/skills/todo-md
+test "$(readlink .agents/skills/todo-md)" = ../../skills/todo-md
 test -f .agents/skills/todo-md/references/open-questions.md
 test -f .agents/skills/todo-md/references/sketch-reports.md
 test ! -e .agents/skills/open-questions

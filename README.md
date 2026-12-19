@@ -27,14 +27,14 @@ The format itself is defined by the Agent Skills specification: a skill is a dir
 
 ## Adoption
 
-For a repository that does not use this workflow yet, activate `todo-md-init` from a checkout or installation of this collection and let it scaffold the target repository. It creates the ledger files, installs the runtime skill under `.agents/skills/`, adds `make todo-gc` / `make openq-gc`, and updates `AGENTS.md` without overwriting existing content. It does not create an empty sketch tree; investigation reports appear only when real work needs them.
+For a repository that does not use this workflow yet, activate `todo-md-init` from a checkout or installation of this collection and let it scaffold the target repository. It creates the ledger files, vendors one canonical copy at `skills/todo-md/`, exposes it through relative symlinks such as `.agents/skills/todo-md`, adds `make todo-gc` / `make openq-gc`, and updates `AGENTS.md` without overwriting existing content. It does not create an empty sketch tree; investigation reports appear only when real work needs them.
 
 For day-to-day work in an already scaffolded repository, the only runtime skill is `todo-md`; open-questions and sketch reports are reference material inside it.
 
-A generic Agent Skills installer can copy the runtime skill into a target repository:
+A generic Agent Skills installer can link the runtime skill into a target repository:
 
 ```sh
-npx skills add podhmo/skills -s todo-md --copy
+npx skills add podhmo/skills -s todo-md --symlink
 ```
 
 That command installs below the target repository's `.agents/skills/` directory in runtimes that use the generic layout. `todo-md-init` is intentionally excluded because it is the one-time scaffolding workflow.

@@ -24,9 +24,9 @@
 //
 // Usage:
 //
-//	go run . ../..
-//	go run . -w ../..
-//	go run . -w -input ../../docs/open-questions.md -archive ../../docs/open-questions-archive.md
+//	go run . <repo-root>
+//	go run . -w <repo-root>
+//	go run . -w -input <repo-root>/docs/open-questions.md -archive <repo-root>/docs/open-questions-archive.md
 package main
 
 import (

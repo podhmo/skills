@@ -4,7 +4,7 @@ OPENQ_ARCHIVE ?= @OPENQ_ARCHIVE@
 .PHONY: todo-gc openq-gc
 
 todo-gc:
-	cd tools/todo-gc && go run . -w ../..
+	cd tools/todo-gc && go run . -w "$(CURDIR)"
 
 openq-gc:
-	cd tools/todo-gc && go run . -w -input ../../$(OPENQ) -archive ../../$(OPENQ_ARCHIVE)
+	cd tools/todo-gc && go run . -w -input "$(CURDIR)/$(OPENQ)" -archive "$(CURDIR)/$(OPENQ_ARCHIVE)"

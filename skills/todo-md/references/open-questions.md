@@ -48,9 +48,10 @@ make openq-gc
 If the repository has no target but has the shared `todo-gc` tool in `tools/todo-gc`, run it in file-pair mode:
 
 ```sh
+repo_root=$(pwd)
 cd tools/todo-gc && go run . -w \
-  -input ../../docs/open-questions.md \
-  -archive ../../docs/open-questions-archive.md
+  -input "$repo_root/docs/open-questions.md" \
+  -archive "$repo_root/docs/open-questions-archive.md"
 ```
 
 Adjust both paths for `docs/ja/` repositories.

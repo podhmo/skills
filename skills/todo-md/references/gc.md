@@ -6,18 +6,20 @@ Run the sweep with the tool, not by hand:
 make todo-gc
 ```
 
-The scaffolded form is normally:
+The scaffolded form is normally run from the repository root:
 
 ```sh
-cd tools/todo-gc && go run . -w ../..
+repo_root=$(pwd)
+cd tools/todo-gc && go run . -w "$repo_root"
 ```
 
 Without `-w` it only reports, and exits 1 when a file would change. The tool can also sweep another markdown checkbox pair, which is how the open-questions ledger uses it:
 
 ```sh
+repo_root=$(pwd)
 cd tools/todo-gc && go run . -w \
-  -input ../../docs/open-questions.md \
-  -archive ../../docs/open-questions-archive.md
+  -input "$repo_root/docs/open-questions.md" \
+  -archive "$repo_root/docs/open-questions-archive.md"
 ```
 
 The paths above are examples; use the repository's actual live/archive paths.

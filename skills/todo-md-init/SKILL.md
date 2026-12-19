@@ -42,35 +42,36 @@ Use the existing open-questions pair when present. Otherwise choose:
 
 `TODO.md` and `TODO-archive.md` always live at the repository root.
 
-### 3. Install the runtime skill
+### 3. Install the runtime skill behind symlinks
 
-Let `<collection-skills-dir>` be the directory that contains this `todo-md-init` skill and its siblings. It must also contain `todo-md/`; if it does not, stop and use a complete checkout or installation of the collection.
+Let `<collection-skills-dir>` be the directory that contains this `todo-md-init` skill and its sibling. It must also contain `todo-md/`; if it does not, stop and use a complete checkout or installation of the collection.
 
-Install the runtime skill into the target repository when it is absent:
+Use one canonical vendored copy at `skills/todo-md/` in the target repository, then expose it to agent runtimes through relative symlinks. Do not place a second real copy under `.agents/skills/`:
 
 ```sh
-mkdir -p .agents/skills
-cp -R <collection-skills-dir>/todo-md .agents/skills/todo-md
+mkdir -p skills .agents/skills
+cp -R <collection-skills-dir>/todo-md skills/todo-md
+ln -s ../../skills/todo-md .agents/skills/todo-md
 ```
 
-If any destination already exists, do not overwrite or nest another copy inside it. Inspect the existing copy, then either keep it or update it deliberately as a separate reported change.
+If either destination already exists, do not overwrite it or nest another copy inside it. Inspect the existing file, copy, or symlink, then either keep it or update it deliberately as a separate reported change.
 
-If the target repository already uses another client-specific skill directory, mirror or symlink there according to the repository's existing convention. Do not create multiple competing copies just because several clients might exist. `.agents/skills/` is the default for this workflow.
+If the target repository already uses another client-specific skill directory such as `.claude/skills/` or `.devin/skills/`, mirror the same relative symlink there according to the repository's existing convention. Do not create multiple competing real copies just because several clients might exist. `.agents/skills/` is the default entrypoint for this workflow.
+
+If the filesystem cannot use symlinks, copying `skills/todo-md/` to the runtime directory is an acceptable fallback, but report it as a deviation.
 
 Do **not** copy `todo-md-init` into the target repository. Do not create `docs/sketch/` or `docs/sketch/ja/` during scaffolding; the installed `todo-md` skill's report guidance is used only when an actual investigation begins.
 
-### 4. Install the GC tool as repository tooling
+### 4. Expose the GC tool as repository tooling
 
-Copy the bundled tool to a stable repository location when it is absent:
+Expose the bundled tool through a stable relative symlink when it is absent:
 
 ```sh
 mkdir -p tools
-cp -R .agents/skills/todo-md/scripts/todo-gc tools/todo-gc
+ln -s ../skills/todo-md/scripts/todo-gc tools/todo-gc
 ```
 
-If `tools/todo-gc` already exists, do not overwrite it during scaffolding.
-
-The copy in `tools/todo-gc` is intentional: `make` targets and ordinary contributors should not depend on the installation path of any one agent runtime.
+If `tools/todo-gc` already exists, do not overwrite it during scaffolding. The symlink keeps one canonical copy of the tool inside `skills/todo-md`. If symlinks are unavailable, copying the directory is an acceptable fallback, but report it as a deviation.
 
 ### 5. Create missing ledger files
 
