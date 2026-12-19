@@ -1,8 +1,8 @@
-# <調査題>
+# 調査題
 
 - 日付: YYYY-MM-DD
 - status: active
-- 関連: <TODO項目、open question、design note への相対リンク>
+- 関連: TODO項目、open question、design note への相対リンク
 
 ## 目的
 
