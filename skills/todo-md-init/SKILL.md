@@ -1,25 +1,26 @@
 ---
 name: todo-md-init
-description: Use when introducing the lightweight repository-local TODO.md workflow into a repository that does not already have it.
+description: Use when adding the repository-local todo-md workflow to a repository.
 license: MIT
 metadata:
   version: "0.3.0"
 ---
 
-# Scaffold the lightweight TODO workflow
+# Scaffold the todo-md workflow
 
-This is a **meta-skill** run once against a target repository. It is not normally copied into the target repository. It expects the sibling skill `todo-md` from the same collection to be available next to this skill directory. Open-questions and sketch-report guidance are included in `todo-md`.
+This meta-skill runs once against a target repository. It requires the sibling `todo-md/` skill directory from the same collection.
 
-## Guardrails
+## Invariants
 
-- Work in the target repository root, not in the skill collection.
-- Never overwrite an existing `TODO.md`, archive, open-questions file, `Makefile`, or `AGENTS.md`.
-- If any piece already exists, integrate only the missing pieces and report every adaptation.
-- Keep the workflow lightweight. Do not add issue tracker dependencies, repository URLs, services, or required GitHub state.
+- Work in the target repository root.
+- Existing user content is authoritative. Never overwrite `TODO.md`, an archive, an open-questions file, `Makefile`, `AGENTS.md`, an installed skill copy, or an existing symlink.
+- If a destination exists, inspect it and either reuse it or report the conflict; do not nest a second copy inside it.
+- Keep `skills/todo-md/` as the one canonical copy. Agent runtime entrypoints and `tools/todo-gc` are relative symlinks to it.
+- Do not add issue-tracker dependencies, repository URLs, services, or required GitHub state.
 
 ## Procedure
 
-### 1. Inventory the target repository
+### 1. Inventory
 
 Check for:
 
@@ -31,22 +32,17 @@ Check for:
 - `Makefile`, `AGENTS.md`, `CLAUDE.md`
 - the dominant documentation language and whether `docs/ja/` exists
 
-If the repository already has a conflicting task-tracker policy in `AGENTS.md` or equivalent instructions, stop and ask how to reconcile it rather than silently replacing it.
+If repository instructions already define a conflicting task-tracker policy, stop and ask how to reconcile it.
 
 ### 2. Choose ledger paths
 
-Use the existing open-questions pair when present. Otherwise choose:
-
-- `docs/ja/open-questions.md` and `docs/ja/open-questions-archive.md` when the repository keeps Japanese documentation under `docs/ja/`;
-- otherwise `docs/open-questions.md` and `docs/open-questions-archive.md`.
+Use the existing open-questions live/archive pair. Otherwise use the `docs/ja/` pair when the repository keeps Japanese documentation under `docs/ja/`; otherwise use the `docs/` pair. Never create both pairs.
 
 `TODO.md` and `TODO-archive.md` always live at the repository root.
 
-### 3. Install the runtime skill behind symlinks
+### 3. Install the runtime skill
 
-Let `<collection-skills-dir>` be the directory that contains this `todo-md-init` skill and its sibling. It must also contain `todo-md/`; if it does not, stop and use a complete checkout or installation of the collection.
-
-Use one canonical vendored copy at `skills/todo-md/` in the target repository, then expose it to agent runtimes through relative symlinks. Do not place a second real copy under `.agents/skills/`:
+Let `<collection-skills-dir>` be the directory containing both `todo-md-init/` and `todo-md/`. If `todo-md/` is absent, stop and use a complete checkout or installation.
 
 ```sh
 mkdir -p skills .agents/skills
@@ -54,28 +50,22 @@ cp -R <collection-skills-dir>/todo-md skills/todo-md
 ln -s ../../skills/todo-md .agents/skills/todo-md
 ```
 
-If either destination already exists, do not overwrite it or nest another copy inside it. Inspect the existing file, copy, or symlink, then either keep it or update it deliberately as a separate reported change.
+If `.claude/skills/` or `.devin/skills/` already exists, add the same relative symlink there; otherwise do not create that directory. When symlinks are unavailable, copy `skills/todo-md/` to the runtime directory and report that fallback.
 
-If the target repository already uses another client-specific skill directory such as `.claude/skills/` or `.devin/skills/`, mirror the same relative symlink there according to the repository's existing convention. Do not create multiple competing real copies just because several clients might exist. `.agents/skills/` is the default entrypoint for this workflow.
+Do not copy `todo-md-init` into the target repository. Do not create `docs/sketch/` or `docs/sketch/ja/`; the first real investigation creates the tree.
 
-If the filesystem cannot use symlinks, copying `skills/todo-md/` to the runtime directory is an acceptable fallback, but report it as a deviation.
-
-Do **not** copy `todo-md-init` into the target repository. Do not create `docs/sketch/` or `docs/sketch/ja/` during scaffolding; the installed `todo-md` skill's report guidance is used only when an actual investigation begins.
-
-### 4. Expose the GC tool as repository tooling
-
-Expose the bundled tool through a stable relative symlink when it is absent:
+### 4. Expose the GC tool
 
 ```sh
 mkdir -p tools
 ln -s ../skills/todo-md/scripts/todo-gc tools/todo-gc
 ```
 
-If `tools/todo-gc` already exists, do not overwrite it during scaffolding. The symlink keeps one canonical copy of the tool inside `skills/todo-md`. If symlinks are unavailable, copying the directory is an acceptable fallback, but report it as a deviation.
+When symlinks are unavailable, copy the tool directory and report that fallback.
 
 ### 5. Create missing ledger files
 
-Copy these templates only when the destination is absent:
+Copy each template only when its destination is absent:
 
 | Template in `todo-md` assets | Destination |
 | --- | --- |
@@ -84,31 +74,30 @@ Copy these templates only when the destination is absent:
 | `todo-md/assets/open-questions.template.md` | chosen live open-questions path |
 | `todo-md/assets/open-questions-archive.template.md` | chosen archive path |
 
-Create `docs/` or `docs/ja/` first when needed. If the installed runtime skill path is not `.agents/skills/todo-md`, adjust the path mentioned in the `TODO.md` header to the actual path.
+Create the destination parent directory before copying. If the runtime skill is not at `.agents/skills/todo-md`, adjust the skill path in the `TODO.md` header.
 
-### 6. Add or update Makefile targets
+### 6. Add Makefile targets
 
 If no `Makefile` exists, create one from [assets/Makefile.snippet](assets/Makefile.snippet), replacing `@OPENQ@` and `@OPENQ_ARCHIVE@` with the chosen relative paths.
 
-If a `Makefile` exists, append only missing targets. Preserve existing formatting and do not overwrite an existing `todo-gc` or `openq-gc` target; instead report the conflict and use the existing target after inspecting it.
+If one exists, append only missing `OPENQ` / `OPENQ_ARCHIVE` variables, `.PHONY` entries, and `todo-gc` / `openq-gc` targets while preserving local formatting. If any of those names is already defined, inspect it. Reuse it only when it sweeps the chosen ledger pair; otherwise report the conflict instead of replacing it.
 
 ### 7. Update agent instructions
 
-If `AGENTS.md` is absent, create it with `# AGENTS.md`, a blank line, and then the contents of [assets/AGENTS.snippet.md](assets/AGENTS.snippet.md).
+If `AGENTS.md` is absent, create it with `# AGENTS.md`, a blank line, and [assets/AGENTS.snippet.md](assets/AGENTS.snippet.md). If present, append the snippet only when the heading `## Lightweight task ledgers` is absent.
 
-If present, append the snippet as a small section only when it does not already describe this workflow. Keep existing repository instructions first. If the repository uses another primary agent-instruction file, mirror only the short pointer there according to existing convention; do not duplicate the full rules.
+If another agent-instruction file is primary in the repository, add only `Task ledger rules: see AGENTS.md.` there; do not duplicate the workflow rules.
 
-### 8. Validate the scaffold
+### 8. Validate and report
 
 From the target repository root:
 
 ```sh
-cd tools/todo-gc && go test ./...
-cd <repo-root>
+(cd tools/todo-gc && go test ./...)
 make todo-gc
 make openq-gc
 ```
 
-On a freshly scaffolded empty ledger the two make commands should be idempotent no-ops. If pre-existing ledger files were adopted rather than created, first run the tools without `-w` so unresolved `[x]` structures are reported instead of rewritten blindly.
+On a freshly scaffolded empty ledger, both make targets are idempotent no-ops. When pre-existing ledgers were adopted, inspect a no-`-w` dry run before the first sweep; resolve warnings manually. Valid `[x]` entries may be swept.
 
-Finally inspect `git status` and report exactly which files were created, copied, or edited. See [references/scaffold-checklist.md](references/scaffold-checklist.md) for the acceptance checklist.
+Report created, reused, edited, skipped, and conflicting paths separately.
