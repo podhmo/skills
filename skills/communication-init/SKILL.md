@@ -20,7 +20,7 @@ metadata:
 ## ブラウザ確認
 
 - 実ブラウザでの確認用に persistent profile を使うときは `/tmp/web-browser` を使う。存在しなければ `install -d -m 700 /tmp/web-browser` で作成する。
-- 既存の `/tmp/web-browser` は、所有者が自分で他者から書き込めないことを確認してから再利用する。確認できない場合は固定パスを使わず、一時 profile または isolated profile に切り替える。
+- 既存の `/tmp/web-browser` は、シンボリックリンクではなく、所有者が自分で、他者から書き込めないことを確認してから再利用する。確認できない場合は固定パスを使わず、一時 profile または isolated profile に切り替える。
 
 ## コミュニケーション
 
