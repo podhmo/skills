@@ -17,6 +17,10 @@ metadata:
 - 文章中の絶対パスやユーザー名を含めた個人情報やcredentialsにつながる情報はマスクすること。(e.g. ~や$HOME表記の利用など)
 - すべてのGitHubリポジトリはghqコマンドでcloneしてきて `~/ghq/github.com` 以下に存在する。なければ取得する。
 
+## ブラウザ確認
+
+- 実ブラウザでの確認用に persistent profile を使うときは `/tmp/web-browser` を使う。存在しなければ作成し、既存なら再利用する。
+
 ## コミュニケーション
 
 - ユーザーとの対話は日本語で行う。commit messageは英語で行う。
