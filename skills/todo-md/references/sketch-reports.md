@@ -25,7 +25,7 @@ Before ending the investigation:
 
 1. copy actionable implementation work to `TODO.md`;
 2. copy unresolved questions to the open-questions ledger;
-3. when a decision is made, distill it into the repository's design or decision document and link back to the report as evidence;
-4. leave the report as historical evidence.
+3. when a decision is made, propagate it according to the decision-destination rules in [open-questions.md](open-questions.md): update the current-specification document and the durable decision log separately when both exist, and link the decision record back to the report as evidence;
+4. leave the report as historical evidence, not as the specification or decision record.
 
 Do not commit raw logs without a conclusion or reproduction inputs, and do not leave next actions only in the report.

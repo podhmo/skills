@@ -3,7 +3,7 @@ name: todo-md
 description: Use when maintaining a repository-local TODO.md workflow, including open questions and investigation notes.
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # TODO.md upkeep
